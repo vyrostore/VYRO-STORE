@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="VYRO STORE: descubre prendas y diseños para expresar tu estilo.">
+  <title>VYRO STORE | Tu estilo, tu identidad</title>
+
+  <style>
+    /* =================================
+       1. IDENTIDAD VISUAL Y BASE
+    ================================= */
+
+    :root {
+      --black: #111111;
+      --dark: #1c1c1c;
+      --cream: #f3f0e9;
+      --white: #ffffff;
+      --gray: #777777;
+      --light-gray: #e7e4dd;
+      --accent: #d9ff52;
+      --radius: 14px;
+      --max-width: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--black);
+      background: var(--cream);
+      line-height: 1.5;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: auto;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      font-size: clamp(29px, 5vw, 48px);
+      line-height: 1;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+    }
+
+    .muted {
+      color: var(--gray);
+    }
+
+    /* =================================
+       2. BARRA SUPERIOR Y NAVEGACIÓN
+    ================================= */
+
+    .topbar {
+      background: var(--accent);
+      color: var(--black);
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .header {
+      background: var(--black);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid #292929;
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #dddddd;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-button {
+      border: 1px solid #555;
+      background: transparent;
+      color: white;
+      border-radius: 50px;
+      padding: 10px 15px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cart-button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cart-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      margin-left: 5px;
+      background: var(--accent);
+      color: var(--black);
+      border-radius: 50px;
+      font-size: 11px;
+    }
+
+    .menu-button {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 24px;
+    }
+
+    /* =================================
+       3. PORTADA PRINCIPAL
+    ================================= */
+
+    .hero {
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 80% 40%, #414141 0, transparent 30%),
+        linear-gradient(120deg, #111111 0%, #222222 100%);
+      color: white;
+    }
+
+    .hero::before {
+      content: "V";
+      position: absolute;
+      right: 7%;
+      top: 50%;
+      transform: translateY(-54%);
+      font-size: clamp(260px, 39vw, 540px);
+      line-height: 1;
+      font-weight: 900;
+      color: rgba(255,255,255,.045);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      padding: 90px 0;
+    }
+
+    .hero-label {
+      color: var(--accent);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 9vw, 105px);
+      line-height: .91;
+      letter-spacing: -7px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-description {
+      max-width: 390px;
+      margin-top: 25px;
+      color: #c8c8c8;
+      font-size: 15px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
+      border: 1px solid var(--black);
+      background: var(--black);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #333;
+    }
+
+    .button-light {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--black);
+    }
+
+    .button-light:hover {
+      background: white;
+      border-color: white;
+    }
+
+    .button-outline {
+      border-color: #777;
+      background: transparent;
+      color: white;
+    }
+
+    /* =================================
+       4. FRANJA INFORMATIVA
+    ================================= */
+
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--accent);
+      padding: 19px 5%;
+      gap: 15px;
+      text-align: center;
+    }
+
+    .info-strip div {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    /* =================================
+       5. CATÁLOGO Y FILTROS
+    ================================= */
+
+    .catalog {
+      padding: 95px 0;
+    }
+
+    .catalog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .catalog-subtitle {
+      margin-top: 10px;
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    .catalog-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .field {
+      min-height: 43px;
+      padding: 0 13px;
+      border: 1px solid #d2cfc8;
+      border-radius: 5px;
+      outline: none;
+      background: white;
+      color: var(--black);
+      font-size: 12px;
+    }
+
+    .field:focus {
+      border-color: var(--black);
+    }
+
+    .search-field {
+      width: 185px;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-button {
+      border: 1px solid #d0ccc4;
+      background: transparent;
+      border-radius: 50px;
+      padding: 9px 16px;
+      color: #555;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .filter-button.active,
+    .filter-button:hover {
+      background: var(--black);
+      color: white;
+      border-color: var(--black);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .product-card {
+      min-width: 0;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+    }
+
+    .product-image {
+      height: 285px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #e8e6df;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-placeholder {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -5px;
+      color: #c1beb5;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: var(--black);
+      padding: 6px 9px;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .product-info {
+      padding: 17px;
+    }
+
+    .product-category {
+      color: var(--gray);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .product-name {
+      margin: 7px 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .product-button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      border: 1px solid var(--black);
+      background: var(--black);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .product-button:hover {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    .empty-catalog {
+      grid-column: 1 / -1;
+      padding: 65px 20px;
+      background: white;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .empty-catalog strong {
+      display: block;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .empty-catalog p {
+      max-width: 410px;
+      margin: auto;
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    .catalog-count {
+      color: var(--gray);
+      font-size: 11px;
+      margin-top: 16px;
+    }
+
+    /* =================================
+       6. SECCIÓN DE DISEÑOS DTF
+    ================================= */
+
+    .custom-section {
+      padding: 75px 0;
+      background: var(--black);
+      color: white;
+    }
+
+    .custom-layout {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .custom-section h2 {
+      margin: 15px 0;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: .98;
+      letter-spacing: -3px;
+      text-transform: uppercase;
+    }
+
+    .custom-section p {
+      max-width: 490px;
+      color: #bdbdbd;
+      font-size: 14px;
+    }
+
+    .custom-art {
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #454545;
+      background:
+        repeating-linear-gradient(
+          135deg,
+          #1b1b1b,
+          #1b1b1b 14px,
+          #222 14px,
+          #222 28px
+        );
+    }
+
+    .custom-art span {
+      font-size: clamp(65px, 12vw, 125px);
+      font-weight: 900;
+      letter-spacing: -9px;
+      color: var(--accent);
+    }
+
+    /* =================================
+       7. SOBRE LA TIENDA
+    ================================= */
+
+    .about {
+      padding: 95px 0;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-mark {
+      min-height: 250px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      border-radius: 8px;
+      font-size: clamp(65px, 11vw, 120px);
+      font-weight: 900;
+      letter-spacing: -9px;
+    }
+
+    .about-text p {
+      margin-top: 20px;
+      max-width: 570px;
+      color: #5d5d5d;
+      font-size: 14px;
+    }
+
+    /* =================================
+       8. CONTACTO Y PIE DE PÁGINA
+    ================================= */
+
+    .contact {
+      padding: 75px 0;
+      background: #e8e5dd;
+      text-align: center;
+    }
+
+    .contact h2 {
+      margin: 12px 0;
+      font-size: clamp(32px, 5vw, 55px);
+      letter-spacing: -3px;
+      text-transform: uppercase;
+    }
+
+    .contact p {
+      max-width: 440px;
+      margin: auto;
+      color: #666;
+      font-size: 13px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .social-link {
+      display: none;
+      padding: 11px 16px;
+      border: 1px solid #bdb9b0;
+      border-radius: 50px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .social-link:hover {
+      background: var(--black);
+      color: white;
+    }
+
+    .footer {
+      padding: 35px 0;
+      background: var(--black);
+      color: white;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .footer p {
+      color: #a8a8a8;
+      font-size: 10px;
+      text-align: right;
+    }
+
+    /* =================================
+       9. CARRITO LATERAL
+    ================================= */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      justify-content: flex-end;
+      background: rgba(0,0,0,.58);
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: min(440px, 100%);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 25px;
+      background: var(--cream);
+      animation: slideIn .25s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(30px); opacity: .5; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #d5d1c9;
+    }
+
+    .cart-header h2 {
+      font-size: 21px;
+      text-transform: uppercase;
+    }
+
+    .close-button {
+      width: 37px;
+      height: 37px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--black);
+      color: white;
+      font-size: 21px;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 0;
+    }
+
+    .cart-empty {
+      padding: 35px 5px;
+      color: var(--gray);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid #ddd9d1;
+    }
+
+    .cart-item h3 {
+      font-size: 13px;
+    }
+
+    .cart-item p {
+      margin-top: 4px;
+      color: var(--gray);
+      font-size: 11px;
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .quantity-controls button {
+      width: 25px;
+      height: 25px;
+      border: 1px solid #bbb;
+      background: white;
+      border-radius: 4px;
+    }
+
+    .remove-item {
+      margin-left: 8px;
+      border: 0 !important;
+      background: transparent !important;
+      color: #a33;
+      font-size: 11px;
+    }
+
+    .cart-bottom {
+      padding-top: 18px;
+      border-top: 1px solid #d5d1c9;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .checkout-button {
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      background: var(--black);
+      color: white;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .checkout-button:hover {
+      background: #333;
+    }
+
+    .cart-note {
+      margin-top: 10px;
+      color: var(--gray);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    /* =================================
+       10. VENTANA DE PRODUCTO
+    ================================= */
+
+    .product-dialog {
+      width: min(720px, 94%);
+      max-height: 90vh;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: var(--cream);
+      color: var(--black);
+      overflow: auto;
+    }
+
+    .product-dialog::backdrop {
+      background: rgba(0,0,0,.65);
+    }
+
+    .dialog-inner {
+      padding: 25px;
+    }
+
+    .dialog-top {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .detail-image {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #e5e1d8;
+    }
+
+    .detail-image img {
+      width: 100%;
+      height: 100%;
+      max-height: 370px;
+      object-fit: cover;
+    }
+
+    .detail-image .image-placeholder {
+      font-size: 80px;
+    }
+
+    .detail-category {
+      color: var(--gray);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .detail-info h2 {
+      margin: 8px 0;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    .detail-price {
+      margin: 12px 0;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .detail-description {
+      color: #666;
+      font-size: 12px;
+    }
+
+    .option-label {
+      display: block;
+      margin: 17px 0 6px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .detail-info select {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 10px;
+      border: 1px solid #ccc;
+      background: white;
+    }
+
+    .detail-quantity {
+      width: 85px !important;
+    }
+
+    .add-button {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    /* =================================
+       11. AVISOS
+    ================================= */
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      left: 50%;
+      bottom: 25px;
+      transform: translate(-50%, 20px);
+      padding: 13px 19px;
+      border-radius: 50px;
+      background: var(--black);
+      color: white;
+      box-shadow: 0 8px 25px rgba(0,0,0,.2);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      text-align: center;
+      width: max-content;
+      max-width: 90%;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =================================
+       12. ADAPTACIÓN A CELULARES
+    ================================= */
+
+    @media (max-width: 900px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .custom-layout,
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .custom-art {
+        min-height: 200px;
+      }
+
+      .about-mark {
+        min-height: 180px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        min-height: 65px;
+      }
+
+      .logo {
+        font-size: 23px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 5%;
+        background: var(--black);
+        border-top: 1px solid #333;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 15px 0;
+        border-bottom: 1px solid #2c2c2c;
+      }
+
+      .cart-button {
+        padding: 9px 11px;
+      }
+
+      .hero {
+        min-height: 480px;
+      }
+
+      .hero-content {
+        padding: 70px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -4px;
+      }
+
+      .info-strip {
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      .catalog {
+        padding: 65px 0;
+      }
+
+      .catalog-top {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .catalog-tools {
+        width: 100%;
+      }
+
+      .search-field {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+
+      .filter-button {
+        white-space: nowrap;
+      }
+
+      .product-image {
+        height: 210px;
+      }
+
+      .product-info {
+        padding: 12px;
+      }
+
+      .product-name {
+        font-size: 13px;
+      }
+
+      .custom-section,
+      .about,
+      .contact {
+        padding: 65px 0;
+      }
+
+      .detail-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-image {
+        min-height: 220px;
+        max-height: 280px;
+      }
+
+      .detail-image img {
+        max-height: 280px;
+      }
+
+      .dialog-inner {
+        padding: 15px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer p {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .product-grid {
+        gap: 9px;
+      }
+
+      .product-image {
+        height: 175px;
+      }
+
+      .product-button {
+        padding: 10px 5px;
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="topbar">
+    VYRO STORE · DESCUBRE TU ESTILO
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header class="header">
+    <div class="container nav">
+
+      <a class="logo" href="#inicio">VYRO<span>.</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#personalizados">Diseños DTF</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-button" id="openCart" type="button">
+          CARRITO <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button
+          class="menu-button"
+          id="menuButton"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+
+          <p class="eyebrow hero-label">BIENVENIDO A VYRO STORE</p>
+
+          <h1>
+            VISTE<br>
+            TU <span>ESTILO.</span>
+          </h1>
+
+          <p class="hero-description">
+            Prendas y diseños para expresar quién eres.
+            Encuentra tu próxima prenda favorita.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#catalogo" class="button button-light">
+              Explorar catálogo
+            </a>
+
+            <a href="#nosotros" class="button button-outline">
+              Conócenos
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INFORMACIÓN -->
+    <section class="info-strip">
+      <div>ESTILO Y PERSONALIDAD</div>
+      <div>ATENCIÓN DIRECTA</div>
+      <div>CONSULTA TALLAS Y DISPONIBILIDAD</div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="catalog" id="catalogo">
+      <div class="container">
+
+        <div class="catalog-top">
+          <div>
+            <p class="eyebrow muted">ENCUENTRA TU ESTILO</p>
+            <h2 class="section-heading">CATÁLOGO.</h2>
+            <p class="catalog-subtitle">
+              Explora nuestras prendas y descubre tus favoritas.
+            </p>
+          </div>
+
+          <div class="catalog-tools">
+            <input
+              class="field search-field"
+              id="searchInput"
+              type="search"
+              placeholder="Buscar producto..."
+              aria-label="Buscar producto">
+
+            <select
+              class="field"
+              id="sortSelect"
+              aria-label="Ordenar productos">
+              <option value="default">Ordenar</option>
+              <option value="low">Menor precio</option>
+              <option value="high">Mayor precio</option>
+              <option value="name">Nombre</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-button active" data-category="Todos">
+            Todos
+          </button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Los productos aparecerán aquí automáticamente. -->
+        </div>
+
+        <p class="catalog-count" id="catalogCount"></p>
+
+      </div>
+    </section>
+
+    <!-- DISEÑOS PERSONALIZADOS -->
+    <section class="custom-section" id="personalizados">
+      <div class="container custom-layout">
+
+        <div>
+          <p class="eyebrow" style="color:var(--accent)">
+            EXPRESA TU CREATIVIDAD
+          </p>
+
+          <h2>DISEÑOS QUE HABLAN POR TI.</h2>
+
+          <p>
+            Descubre nuestras poleras con diseños estampados DTF.
+            Una forma diferente de llevar tu propio estilo.
+            Consulta los diseños disponibles.
+          </p>
+
+          <a href="#contacto" class="button button-light"
+             style="margin-top:25px">
+            Más información
+          </a>
+        </div>
+
+        <div class="custom-art">
+          <span>V.</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOBRE VYRO -->
+    <section class="about" id="nosotros">
+      <div class="container about-layout">
+
+        <div class="about-mark">V.</div>
+
+        <div class="about-text">
+          <p class="eyebrow muted">CONOCE NUESTRA MARCA</p>
+
+          <h2 class="section-heading">
+            MÁS QUE<br>UNA PRENDA.
+          </h2>
+
+          <p>
+            VYRO STORE nace para ofrecer prendas y diseños que
+            permitan expresar tu personalidad a través de la moda.
+          </p>
+
+          <p>
+            Queremos que encontrar algo que vaya contigo sea
+            sencillo. Explora el catálogo, conoce los productos
+            y ponte en contacto con nosotros para realizar tu pedido.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact" id="contacto">
+      <div class="container">
+
+        <p class="eyebrow muted">ESTAMOS PARA ATENDERTE</p>
+
+        <h2>HABLEMOS.</h2>
+
+        <p>
+          ¿Tienes alguna consulta sobre un producto, una talla
+          o un pedido? Escríbenos y te ayudaremos.
+        </p>
+
+        <div style="margin-top:24px">
+          <a
+            href="#"
+            class="button"
+            id="contactWhatsApp"
+            style="display:none">
+            Contactar por WhatsApp
+          </a>
+        </div>
+
+        <div class="social-links">
+          <a class="social-link" id="instagramLink"
+             target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
+
+          <a class="social-link" id="tiktokLink"
+             target="_blank" rel="noopener noreferrer">
+            TikTok
+          </a>
+
+          <a class="social-link" id="facebookLink"
+             target="_blank" rel="noopener noreferrer">
+            Facebook
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <div class="container footer-content">
+
+      <div class="footer-logo">VYRO STORE.</div>
+
+      <p>
+        TU ESTILO, TU IDENTIDAD.<br>
+        © <span id="currentYear"></span> VYRO STORE.
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- CARRITO -->
+  <div class="overlay" id="cartOverlay">
+    <aside
+      class="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cartTitle">
+
+      <div class="cart-header">
+        <h2 id="cartTitle">Tu carrito</h2>
+        <button class="close-button" id="closeCart"
+                type="button" aria-label="Cerrar carrito">
+          ×
+        </button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-bottom">
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cartTotal">Bs 0</span>
+        </div>
+
+        <button class="checkout-button" id="checkoutButton"
+                type="button">
+          Finalizar pedido por WhatsApp
+        </button>
+
+        <p class="cart-note">
+          El pedido se coordina directamente por WhatsApp.
+          El envío y el pago se acuerdan antes de confirmar.
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- DETALLES DEL PRODUCTO -->
+  <dialog class="product-dialog" id="productDialog">
+    <div class="dialog-inner">
+
+      <div class="dialog-top">
+        <button class="close-button" id="closeProduct"
+                type="button" aria-label="Cerrar producto">
+          ×
+        </button>
+      </div>
+
+      <div class="detail-layout">
+
+        <div class="detail-image" id="detailImage">
+          <span class="image-placeholder">V.</span>
+        </div>
+
+        <div class="detail-info">
+
+          <p class="detail-category" id="detailCategory"></p>
+          <h2 id="detailName"></h2>
+          <p class="detail-price" id="detailPrice"></p>
+          <p class="detail-description" id="detailDescription"></p>
+
+          <label class="option-label" for="detailSize">
+            Talla
+          </label>
+          <select id="detailSize"></select>
+
+          <label class="option-label" for="detailColor">
+            Color
+          </label>
+          <select id="detailColor"></select>
+
+          <label class="option-label" for="detailQuantity">
+            Cantidad
+          </label>
+          <select class="detail-quantity" id="detailQuantity">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+
+          <button class="button add-button" id="addToCart"
+                  type="button">
+            Agregar al carrito
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MENSAJE TEMPORAL -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================
+       1. CONFIGURACIÓN DE VYRO STORE
+
+       Aquí pondremos tus datos reales más adelante.
+       El WhatsApp debe llevar el código de país,
+       sin el signo +, espacios ni guiones.
+       Ejemplo de formato: 591XXXXXXXX
+    ========================================== */
+
+    const STORE = {
+      whatsapp: "",
+      instagram: "",
+      tiktok: "",
+      facebook: ""
+    };
+
+    /* ==========================================
+       2. CATÁLOGO DE PRODUCTOS
+
+       Todavía no añadimos productos reales para
+       evitar publicar precios o fotografías falsos.
+
+       Cuando tengas tus productos, los añadiremos
+       siguiendo el ejemplo de abajo.
+
+       EJEMPLO:
+
+       {
+         id: "polera-001",
+         name: "Polera gráfica",
+         category: "Poleras",
+         price: 120,
+         image: "images/polera-001.jpg",
+         description: "Polera con diseño estampado DTF.",
+         sizes: ["S", "M", "L", "XL"],
+         colors: ["Negro", "Blanco"],
+         tag: "Nuevo"
+       }
+
+    ========================================== */
+
+    const PRODUCTS = [
+      // Aquí añadiremos tus productos reales.
+    ];
+
+    /* ==========================================
+       3. ELEMENTOS Y ESTADO DE LA TIENDA
+    ========================================== */
+
+    const $ = (selector) => document.querySelector(selector);
+
+    const productGrid = $("#productGrid");
+    const filterBar = $("#filterBar");
+    const cartOverlay = $("#cartOverlay");
+    const productDialog = $("#productDialog");
+
+    let activeCategory = "Todos";
+    let selectedProduct = null;
+    let toastTimeout = null;
+
+    function loadCart() {
+      try {
+        const saved = localStorage.getItem("vyroStoreCart");
+        return saved ? JSON.parse(saved) : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    let cart = loadCart();
+
+    function saveCart() {
+      try {
+        localStorage.setItem("vyroStoreCart", JSON.stringify(cart));
+      } catch (error) {
+        showToast("No se pudo guardar el carrito en este navegador.");
+      }
+    }
+
+    /* ==========================================
+       4. FUNCIONES GENERALES
+    ========================================== */
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function formatPrice(value) {
+      return "Bs " + Number(value).toLocaleString("es-BO", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function validURL(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" ? url.href : "";
+      } catch (error) {
+        return "";
+      }
+    }
+
+    function whatsappURL(message) {
+      const number = STORE.whatsapp.replace(/\D/g, "");
+
+      if (!number) return "";
+
+      return "https://wa.me/" + number +
+        "?text=" + encodeURIComponent(message);
+    }
+
+    /* ==========================================
+       5. REDES Y CONTACTO
+    ========================================== */
+
+    function setupContact() {
+      const contactButton = $("#contactWhatsApp");
+      const contactURL = whatsappURL(
+        "Hola, quisiera recibir información sobre VYRO STORE."
+      );
+
+      if (contactURL) {
+        contactButton.href = contactURL;
+        contactButton.target = "_blank";
+        contactButton.rel = "noopener noreferrer";
+        contactButton.style.display = "inline-flex";
+      }
+
+      const socialSettings = [
+        ["instagram", "#instagramLink"],
+        ["tiktok", "#tiktokLink"],
+        ["facebook", "#facebookLink"]
+      ];
+
+      socialSettings.forEach(([key, selector]) => {
+        const link = $(selector);
+        const url = validURL(STORE[key]);
+
+        if (url) {
+          link.href = url;
+          link.style.display = "inline-flex";
+        }
+      });
+    }
+
+    /* ==========================================
+       6. FILTROS DEL CATÁLOGO
+    ========================================== */
+
+    function setupFilters() {
+      const categories = [
+        "Todos",
+        ...new Set(PRODUCTS.map(product => product.category))
+      ];
+
+      filterBar.innerHTML = categories.map(category => `
+        <button
+          class="filter-button ${category === activeCategory ? "active" : ""}"
+          data-category="${escapeHTML(category)}"
+          type="button">
+          ${escapeHTML(category)}
+        </button>
+      `).join("");
+    }
+
+    filterBar.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+
+      activeCategory = button.dataset.category;
+
+      filterBar.querySelectorAll(".filter-button")
+        .forEach(item => item.classList.remove("active"));
+
+      button.classList.add("active");
+      renderProducts();
+    });
+
+    function getVisibleProducts() {
+      const search = $("#searchInput").value.trim().toLowerCase();
+
+      let visible = PRODUCTS.filter(product => {
+        const matchesCategory =
+          activeCategory === "Todos" ||
+          product.category === activeCategory;
+
+        const text = (
+          product.name + " " +
+          product.category + " " +
+          product.description
+        ).toLowerCase();
+
+        return matchesCategory && text.includes(search);
+      });
+
+      const order = $("#sortSelect").value;
+
+      if (order === "low") {
+        visible.sort((a, b) => a.price - b.price);
+      } else if (order === "high") {
+        visible.sort((a, b) => b.price - a.price);
+      } else if (order === "name") {
+        visible.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      return visible;
+    }
+
+    /* ==========================================
+       7. MOSTRAR PRODUCTOS
+    ========================================== */
+
+    function renderProducts() {
+      const products = getVisibleProducts();
+
+      $("#catalogCount").textContent =
+        PRODUCTS.length + " producto(s) disponibles";
+
+      if (PRODUCTS.length === 0) {
+        productGrid.innerHTML = `
+          <div class="empty-catalog">
+            <strong>PRÓXIMAMENTE.</strong>
+            <p>
+              Estamos preparando nuestra primera colección.
+              Muy pronto podrás descubrir aquí todas las prendas
+              de VYRO STORE.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      if (products.length === 0) {
+        productGrid.innerHTML = `
+          <div class="empty-catalog">
+            <strong>No encontramos resultados.</strong>
+            <p>Prueba con otra búsqueda o categoría.</p>
+          </div>
+        `;
+        return;
+      }
+
+      productGrid.innerHTML = products.map(product => `
+        <article class="product-card">
+          <div class="product-image">
+            ${
+              product.image
+                ? `<img src="${escapeHTML(product.image)}"
+                       alt="${escapeHTML(product.name)}"
+                       loading="lazy">`
+                : <span class="image-placeholder">V.</span>
+            }
+
+            ${
+              product.tag
+                ? <span class="product-tag">${escapeHTML(product.tag)}</span>
+                : ""
+            }
+          </div>
+
+          <div class="product-info">
+            <p class="product-category">
+              ${escapeHTML(product.category)}
+            </p>
+
+            <h3 class="product-name">
+              ${escapeHTML(product.name)}
+            </h3>
+
+            <p class="product-price">
+              ${formatPrice(product.price)}
+            </p>
+
+            <button
+              class="product-button"
+              type="button"
+              data-product-id="${escapeHTML(product.id)}">
+              Ver producto
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    productGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-product-id]");
+      if (!button) return;
+
+      openProduct(button.dataset.productId);
+    });
+
+    $("#searchInput").addEventListener("input", renderProducts);
+    $("#sortSelect").addEventListener("change", renderProducts);
+
+    /* ==========================================
+       8. DETALLES Y OPCIONES DEL PRODUCTO
+    ========================================== */
+
+    function openProduct(id) {
+      selectedProduct = PRODUCTS.find(product => product.id === id);
+
+      if (!selectedProduct) return;
+
+      $("#detailCategory").textContent = selectedProduct.category;
+      $("#detailName").textContent = selectedProduct.name;
+      $("#detailPrice").textContent = formatPrice(selectedProduct.price);
+      $("#detailDescription").textContent =
+        selectedProduct.description || "Consulta más detalles sobre este producto.";
+
+      const detailImage = $("#detailImage");
+
+      if (selectedProduct.image) {
+        detailImage.innerHTML = `
+          <img src="${escapeHTML(selectedProduct.image)}"
+               alt="${escapeHTML(selectedProduct.name)}">
+        `;
+      } else {
+        detailImage.innerHTML = <span class="image-placeholder">V.</span>;
+      }
+
+      fillOptions(
+        $("#detailSize"),
+        selectedProduct.sizes || ["Única"]
+      );
+
+      fillOptions(
+        $("#detailColor"),
+        selectedProduct.colors || ["Único"]
+      );
+
+      $("#detailQuantity").value = "1";
+
+      productDialog.showModal();
+    }
+
+    function fillOptions(element, options) {
+      element.innerHTML = options.map(option => `
+        <option value="${escapeHTML(option)}">
+          ${escapeHTML(option)}
+        </option>
+      `).join("");
+    }
+
+    $("#closeProduct").addEventListener("click", () => {
+      productDialog.close();
+    });
+
+    $("#addToCart").addEventListener("click", () => {
+      if (!selectedProduct) return;
+
+      const size = $("#detailSize").value;
+      const color = $("#detailColor").value;
+      const quantity = Number($("#detailQuantity").value);
+
+      const existingItem = cart.find(item =>
+        item.id === selectedProduct.id &&
+        item.size === size &&
+        item.color === color
+      );
+
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({
+          id: selectedProduct.id,
+          size,
+          color,
+          quantity
+        });
+      }
+
+      saveCart();
+      renderCart();
+      productDialog.close();
+      showToast("¡Producto agregado al carrito!");
+    });
+
+    /* ==========================================
+       9. CARRITO DE COMPRAS
+    ========================================== */
+
+    function getCartDetails() {
+      return cart.map(item => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+
+        if (!product) return null;
+
+        return {
+          ...item,
+          product,
+          subtotal: product.price * item.quantity
+        };
+      }).filter(Boolean);
+    }
+
+    function renderCart() {
+      const items = getCartDetails();
+
+      const totalQuantity = items.reduce(
+        (sum, item) => sum + item.quantity, 0
+      );
+
+      const total = items.reduce(
+        (sum, item) => sum + item.subtotal, 0
+      );
+
+      $("#cartCount").textContent = totalQuantity;
+      $("#cartTotal").textContent = formatPrice(total);
+
+      if (items.length === 0) {
+        $("#cartItems").innerHTML = `
+          <div class="cart-empty">
+            Tu carrito está vacío.<br><br>
+            Descubre nuestros productos y agrega tus favoritos.
+          </div>
+        `;
+        return;
+      }
+
+      $("#cartItems").innerHTML = items.map((item, index) => `
+        <div class="cart-item">
+          <div>
+            <h3>${escapeHTML(item.product.name)}</h3>
+
+            <p>
+              Talla: ${escapeHTML(item.size)} ·
+              Color: ${escapeHTML(item.color)}
+            </p>
+
+            <div class="quantity-controls">
+              <button type="button"
+                data-cart-action="decrease"
+                data-index="${index}"
+                aria-label="Restar">−</button>
+
+              <span>${item.quantity}</span>
+
+              <button type="button"
+                data-cart-action="increase"
+                data-index="${index}"
+                aria-label="Sumar">+</button>
+
+              <button type="button"
+                class="remove-item"
+                data-cart-action="remove"
+                data-index="${index}">
+                Quitar
+              </button>
+            </div>
+          </div>
+
+          <div class="cart-item-price">
+            ${formatPrice(item.subtotal)}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    $("#cartItems").addEventListener("click", event => {
+  const button = event.target.closest("[data-cart-action]");
+  if (!button) return;
+
+  const index = Number(button.dataset.index);
+  const action = button.dataset.cartAction;
+  const items = getCartDetails();
+  const selected = items[index];
+
+  if (!selected) return;
+
+  const original = cart.find(item =>
+    item.id === selected.id &&
+    item.size === selected.size &&
+    item.color === selected.color
+  );
+
+  if (!original) return;
+
+  if (action === "increase") {
+    original.quantity++;
+  }
+
+  if (action === "decrease") {
+    original.quantity--;
+
+    if (original.quantity <= 0) {
+      cart = cart.filter(item => item !== original);
+    }
+  }
+
+  if (action === "remove") {
+    cart = cart.filter(item => item !== original);
+  }
+
+  saveCart();
+  renderCart();
+});
+
+    function openCart() {
+      cartOverlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      cartOverlay.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    $("#openCart").addEventListener("click", openCart);
+    $("#closeCart").addEventListener("click", closeCart);
+
+    cartOverlay.addEventListener("click", event => {
+      if (event.target === cartOverlay) closeCart();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeCart();
+      }
+    });
+
+    /* ==========================================
+       10. FINALIZAR PEDIDO POR WHATSAPP
+    ========================================== */
+
+    $("#checkoutButton").addEventListener("click", () => {
+      const items = getCartDetails();
+
+      if (items.length === 0) {
+        showToast("Primero agrega productos al carrito.");
+        return;
+      }
+
+      if (!STORE.whatsapp.trim()) {
+        showToast("Todavía falta configurar el WhatsApp de la tienda.");
+        return;
+      }
+
+      const total = items.reduce(
+        (sum, item) => sum + item.subtotal, 0
+      );
+
+      let message = "¡Hola! Quiero realizar un pedido en VYRO STORE.\n\n";
+
+      items.forEach(item => {
+        message +=
+          "• " + item.product.name + "\n" +
+          "  Talla: " + item.size + "\n" +
+          "  Color: " + item.color + "\n" +
+          "  Cantidad: " + item.quantity + "\n" +
+          "  Subtotal: " + formatPrice(item.subtotal) + "\n\n";
+      });
+
+      message += "TOTAL: " + formatPrice(total);
+      message += "\n\nQuisiera confirmar disponibilidad y entrega.";
+
+      const url = whatsappURL(message);
+
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    });
+
+    /* ==========================================
+       11. MENÚ PARA CELULARES
+    ========================================== */
+
+    const menuButton = $("#menuButton");
+    const navLinks = $("#navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      }
+    });
+
+    /* ==========================================
+       12. INICIAR LA TIENDA
+    ========================================== */
+
+    $("#currentYear").textContent = new Date().getFullYear();
+
+    setupContact();
+    setupFilters();
+    renderProducts();
+    renderCart();
+
+  </script>
+
+</body>
+</html>
